@@ -8,7 +8,7 @@ noindex: true
 
 ## 1. Controller
 
-Gianna Brachetti-Truskawa
+Gianna Brachetti
 (postal address removed)
 Cologne, Germany
 Email: hello@gianna-brachetti.com

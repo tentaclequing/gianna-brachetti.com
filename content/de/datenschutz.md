@@ -6,7 +6,7 @@ noindex: true
 
 ## 1. Verantwortlicher
 
-Gianna Brachetti-Truskawa
+Gianna Brachetti
 (postal address removed)
 Cologne, Deutschland
 E-Mail: hello@gianna-brachetti.com
