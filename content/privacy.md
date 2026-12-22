@@ -14,7 +14,7 @@ Email: hello@gianna-brachetti.com
 
 ## 2. Overview of data processing
 
-This website does not use cookies or advertising. No user accounts or newsletter subscriptions exist. The site does not embed external content (social media widgets, videos, or externally hosted fonts). Fonts are self-hosted.
+This website does not use cookies or advertising. There are no user accounts or newsletters. Fonts are self-hosted, and there are no social media widgets or embedded videos. Two scripts are loaded from other providers: the web analytics tool (Section 3a) and the Keep Android Open banner (Section 3b).
 
 A cookie-free web analytics tool is used for audience measurement (see Section 3a). It does not create visitor profiles or store personal data.
 
@@ -32,9 +32,27 @@ This website uses **Ahrefs Web Analytics**, a cookie-free audience measurement t
 
 The referral source (the domain of the website you visited before arriving here) is categorised into broad channels (e.g. "search engine", "social media", "AI assistant") for traffic analysis. The full referral URL is not stored.
 
+Under articles and notes, I ask how you found the page. If you click an answer, it is sent to Ahrefs together with the address of the page. Your browser remembers that you answered, so I don't ask again.
+
 Legal basis: Art. 6(1)(f) GDPR (legitimate interest in understanding how visitors find the website, in order to improve its content and reach).
 
 Data is processed by Ahrefs Pte. Ltd. in Singapore. The transfer is covered by Standard Contractual Clauses (SCCs) pursuant to Art. 46(2)(c) GDPR. For details, see the [Ahrefs Privacy Policy](https://ahrefs.com/privacy).
+
+## 3b. Keep Android Open banner
+
+Most pages of this website show a countdown banner by the **Keep Android Open** campaign. I added it because I want Android to stay open (I wrote [a note about it](/notes/whats-that-banner/)). Your browser loads the banner directly from keepandroidopen.org, which is hosted on GitHub Pages. GitHub therefore receives your IP address, browser type, the time of your request and usually the address of my website, as described in Section 3.
+
+If you close the banner, your browser remembers that in its local storage, so the banner doesn't pop up again straight away. I do not receive this information.
+
+Legal basis: Art. 6(1)(f) GDPR (legitimate interest in drawing attention to the campaign).
+
+## 3c. Learning objectives builder
+
+You can use the [learning objectives builder](/tools/learning-objectives/) without an account. It loads neither the analytics tool nor the banner. As with every page here, GitHub receives your IP address when you open it (Section 3).
+
+What you write stays in your browser's local storage, on your device. So does your choice of light or dark mode. Your browser also keeps a copy of the app's files, so that it works offline. I do not receive any of this and cannot see what you write.
+
+You can delete your objectives in the app. To remove everything, delete the data for this website in your browser settings. Save your objectives to a file first if you still need them, because I can't get them back for you.
 
 ## 4. DNS and email
 
@@ -79,4 +97,4 @@ No automated decision-making or profiling within the meaning of Art. 22 GDPR tak
 
 ## 9. Changes to this privacy policy
 
-This privacy policy was last updated on 24 October 2026. It may be updated to reflect changes in data processing or legal requirements.
+This privacy policy was last updated on 22 December 2026. It may be updated to reflect changes in data processing or legal requirements.
