@@ -7,8 +7,7 @@ noindex: true
 ## 1. Verantwortlicher
 
 Gianna Brachetti
-(postal address removed)
-Cologne, Deutschland
+Postanschrift: siehe [Impressum](/de/impressum/)
 E-Mail: hello@gianna-brachetti.com
 
 ## 2. Übersicht der Datenverarbeitung

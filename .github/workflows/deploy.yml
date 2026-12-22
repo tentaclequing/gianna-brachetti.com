@@ -32,6 +32,8 @@ jobs:
           extended: true
 
       - name: Build
+        env:
+          HUGO_IMPRESSUM_ADDRESS: ${{ secrets.IMPRESSUM_ADDRESS }}
         run: hugo --minify
 
       - name: Upload artifact

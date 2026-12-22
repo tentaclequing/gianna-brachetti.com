@@ -7,9 +7,8 @@ noindex: true
 ## Angaben gemaess ss 5 TMG
 
 **Gianna Brachetti**
-(postal address removed)
-Cologne
-Deutschland
+
+{{< show-address country="Deutschland" >}}
 
 **Kontakt:**
 E-Mail: hello@gianna-brachetti.com

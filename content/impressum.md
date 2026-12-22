@@ -9,9 +9,8 @@ noindex: true
 ## Legal notice pursuant to TMG ss 5
 
 **Gianna Brachetti**
-(postal address removed)
-Cologne
-Germany
+
+{{< show-address country="Germany" >}}
 
 **Contact:**
 Email: hello@gianna-brachetti.com

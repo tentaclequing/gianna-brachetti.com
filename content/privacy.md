@@ -9,8 +9,7 @@ noindex: true
 ## 1. Controller
 
 Gianna Brachetti
-(postal address removed)
-Cologne, Germany
+Postal address: see the [Impressum](/impressum/)
 Email: hello@gianna-brachetti.com
 
 ## 2. Overview of data processing

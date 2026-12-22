@@ -1,0 +1,20 @@
+{{- /* Street address behind a button. The address is never in the page HTML:
+it comes from HUGO_IMPRESSUM_ADDRESS ("street|postcode city"), is published
+base64-encoded under /impressum/ (closed in robots.txt), and is fetched on click.
+Usage: {{< show-address country="Germany" >}} */ -}}
+{{- $address := getenv "HUGO_IMPRESSUM_ADDRESS" -}}
+{{- if not $address -}}
+  {{- if hugo.IsProduction -}}
+    {{- errorf "HUGO_IMPRESSUM_ADDRESS is not set, refusing to publish an Impressum without an address (%s)" .Position -}}
+  {{- else -}}
+    {{- $address = "Test Street 1|00000 Test City" -}}
+  {{- end -}}
+{{- end -}}
+{{- $file := resources.FromString "impressum/a.txt" ($address | base64Encode) -}}
+{{- $de := eq .Page.Lang "de" -}}
+<div class="show-address" data-src="{{ $file.RelPermalink }}" data-country="{{ .Get "country" }}">
+<button type="button" class="show-address-button" hidden>{{ if $de }}Adresse anzeigen{{ else }}Show address{{ end }}</button>
+<p class="show-address-message" role="status" data-error="{{ if $de }}Die Adresse konnte nicht angezeigt werden. Bitte per E-Mail anfragen.{{ else }}The address could not be shown. Please ask for it by email.{{ end }}"></p>
+<noscript><p>{{ if $de }}Bitte JavaScript aktivieren, um die Adresse anzuzeigen, oder per E-Mail anfragen.{{ else }}Please enable JavaScript to show the address, or ask for it by email.{{ end }}</p></noscript>
+</div>
+<script src="/js/show-address.js" defer></script>

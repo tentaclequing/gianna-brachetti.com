@@ -27,3 +27,6 @@ content/writing/*-RESTRUCTURED*.md
 
 # Archived reference material
 content/Archive/
+
+# Street address for the Impressum (CI uses the IMPRESSUM_ADDRESS secret)
+.env.impressum

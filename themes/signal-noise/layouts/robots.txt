@@ -1,33 +1,30 @@
-# Search engines - full access
+# Pages with personal contact details and the CV PDF are closed to all bots.
+# A bot with its own group ignores the * group, so the rules are repeated per group.
+
+# Search engines
 User-agent: Googlebot
-Allow: /
-
 User-agent: Bingbot
+Disallow: /impressum
+Disallow: /de/impressum
+Disallow: /privacy
+Disallow: /de/datenschutz
+Disallow: /cv/
 Allow: /
 
-# AI search and citation bots - allow (real-time retrieval with attribution)
+# AI search and citation bots (real-time retrieval with attribution)
 User-agent: ChatGPT-User
-Allow: /
-
 User-agent: OAI-SearchBot
-Allow: /
-
 User-agent: Claude-User
-Allow: /
-
 User-agent: Claude-SearchBot
-Allow: /
-
 User-agent: PerplexityBot
-Allow: /
-
 User-agent: Perplexity-User
-Allow: /
-
 User-agent: Applebot
-Allow: /
-
 User-agent: DuckAssistBot
+Disallow: /impressum
+Disallow: /de/impressum
+Disallow: /privacy
+Disallow: /de/datenschutz
+Disallow: /cv/
 Allow: /
 
 # AI training crawlers - disallow
@@ -76,12 +73,13 @@ Disallow: /
 User-agent: img2dataset
 Disallow: /
 
-# Block CV PDF from all bots
+# Everyone else
 User-agent: *
+Disallow: /impressum
+Disallow: /de/impressum
+Disallow: /privacy
+Disallow: /de/datenschutz
 Disallow: /cv/
-
-# Default - allow
-User-agent: *
 Allow: /
 
 Sitemap: {{ "sitemap.xml" | absURL }}
