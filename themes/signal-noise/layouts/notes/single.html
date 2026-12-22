@@ -14,13 +14,15 @@
     <h1 class="note-title">{{ .Title }}</h1>
     <div class="note-meta">
       <div class="note-meta-item">
-        <span class="nmeta-label">planted</span>
+        <span class="nmeta-label">published</span>
         <time class="nmeta-value" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
       </div>
+      {{ if gt (.Lastmod.Format "2006-01-02") (.Date.Format "2006-01-02") }}
       <div class="note-meta-item">
-        <span class="nmeta-label">last tended</span>
+        <span class="nmeta-label">updated</span>
         <time class="nmeta-value" datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod.Format "2006-01-02" }}</time>
       </div>
+      {{ end }}
       {{ with .Params.type_label }}
       <div class="note-meta-item">
         <span class="nmeta-label">type</span>

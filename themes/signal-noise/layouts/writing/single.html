@@ -11,7 +11,7 @@
   "headline": "{{ .Title }}",
   "description": "{{ .Description | default .Site.Params.description }}",
   "datePublished": "{{ with .Params.original_date }}{{ . }}{{ else }}{{ .Date.Format "2006-01-02" }}{{ end }}",
-  "dateModified": "{{ .Date.Format "2006-01-02" }}",
+  "dateModified": "{{ .Lastmod.Format "2006-01-02" }}",
   "wordCount": {{ .WordCount }},
   "inLanguage": "en",
   "author": {
@@ -54,9 +54,15 @@
     <h1 class="post-title">{{ .Title }}</h1>
     <div class="post-meta-bar" role="contentinfo">
       <div class="meta-cell">
-        <span class="meta-label">{{ if .Params.original_date }}last updated{{ else }}published{{ end }}</span>
+        <span class="meta-label">{{ if .Params.original_date }}updated{{ else }}published{{ end }}</span>
         <time class="meta-value" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
       </div>
+      {{ if gt (.Lastmod.Format "2006-01-02") (.Date.Format "2006-01-02") }}
+      <div class="meta-cell">
+        <span class="meta-label">updated</span>
+        <time class="meta-value" datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod.Format "2006-01-02" }}</time>
+      </div>
+      {{ end }}
       <div class="meta-cell">
         <span class="meta-label">read time</span>
         <span class="meta-value">{{ printf "%02d" $readTime }} min</span>
