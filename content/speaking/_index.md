@@ -5,7 +5,7 @@ layout: list
 page_label: "on the record"
 page_headline: "On the record"
 page_desc: "Everything I've said on a stage from 2017 to 2025; the topics have moved on since then, and I probably have, too."
-empty_state: "the monstera is taller.<br>the calendar is open."
+empty_state: "My calendar is open!"
 invite_text: "Currently on a break from speaking. That said, I am easy to convince. [Reach out on LinkedIn](https://www.linkedin.com/in/gianna-brachetti-truskawa/)."
 talks:
   - title: "Panel: The Future of AI in E-Commerce"
