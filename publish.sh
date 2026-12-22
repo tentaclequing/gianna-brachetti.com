@@ -4,7 +4,7 @@
 # Usage:
 #   bash publish.sh              Sync all vault content to Hugo
 #   bash publish.sh writing      Sync writing/ only
-#   bash publish.sh notes        Sync notes/ only
+#   bash publish.sh pebbles      Sync Pebbles/ to notes/ only ("notes" works too)
 #   bash publish.sh pages        Sync standalone pages only
 #   bash publish.sh deploy       Sync all, then commit and push
 #   bash publish.sh --hierarchydeploy-only   Skip sync, just commit and push current state
@@ -33,7 +33,12 @@ sync_dir() {
     [[ "$name" == .~lock.* ]] && continue
     [ "$name" = "_index.md" ] && { cp "$f" "$dest/_index.md"; continue; }
     local slug=$(slugify "$name")
-    cp "$f" "$dest/${slug}.md"
+    if [ -d "$dest/$slug" ]; then
+      # Has its own folder with images: update the text in there
+      cp "$f" "$dest/$slug/index.md"
+    else
+      cp "$f" "$dest/${slug}.md"
+    fi
     count=$((count + 1))
   done
   echo "$label: synced $count file(s)"
@@ -43,8 +48,9 @@ sync_writing() {
   sync_dir "$VAULT/Writing" "$HUGO_CONTENT/writing" "writing"
 }
 
+# Called "Pebbles" in Obsidian and on the site; the folder and URLs stay /notes/
 sync_notes() {
-  sync_dir "$VAULT/Notes" "$HUGO_CONTENT/notes" "notes"
+  sync_dir "$VAULT/Pebbles" "$HUGO_CONTENT/notes" "pebbles"
 }
 
 sync_pages() {
@@ -52,7 +58,7 @@ sync_pages() {
 
   # Root-level standalone pages
   for f in "$VAULT"/*.md; do
-    [ -f "$f" ] || continue
+    [ -s "$f" ] || continue  # skips empty files
     local name=$(basename "$f")
     [ "$name" = "_index.md" ] && { cp "$f" "$HUGO_CONTENT/_index.md"; continue; }
     cp "$f" "$HUGO_CONTENT/$name"
@@ -60,10 +66,12 @@ sync_pages() {
   done
 
   # Subdirectories (about, de, reads, resources, speaking)
+  # Folder names in Obsidian may start with a capital letter
   for dir in about de reads resources speaking; do
-    if [ -d "$VAULT/$dir" ]; then
+    local src=$(find "$VAULT" -maxdepth 1 -type d -iname "$dir" | head -1)
+    if [ -n "$src" ]; then
       mkdir -p "$HUGO_CONTENT/$dir"
-      for f in "$VAULT/$dir"/*.md; do
+      for f in "$src"/*.md; do
         [ -f "$f" ] || continue
         local name=$(basename "$f")
         cp "$f" "$HUGO_CONTENT/$dir/$name"
@@ -120,6 +128,18 @@ deploy() {
   echo "Changes to deploy ($staged file(s), $skipped draft(s) skipped):"
   git diff --cached --stat
   echo ""
+
+  # Voice check: warning only, never blocks. See ~/.config/voice/README.md
+  local voice_checker="$HOME/.config/voice/voice_check.py"
+  if [ -f "$voice_checker" ]; then
+    local voice_files=$(git diff --cached --name-only -- content/writing content/notes | grep '\.md$' | grep -v '_index\.md$')
+    if [ -n "$voice_files" ]; then
+      echo "Voice check (warnings only, does not block):"
+      python3 "$voice_checker" $voice_files | grep -v '\[info\]'
+      echo ""
+    fi
+  fi
+
   read -p "Commit and push these changes? [y/N] " confirm
   case "$confirm" in
     [yY]|[yY][eE][sS])
@@ -136,12 +156,12 @@ deploy() {
 
 case "${1:-all}" in
   writing)     sync_writing ;;
-  notes)       sync_notes ;;
+  pebbles|notes) sync_notes ;;
   pages)       sync_pages ;;
   all)         sync_all ;;
   deploy)      sync_all; deploy ;;
   deploy-only) deploy ;;
-  *)           echo "Usage: bash publish.sh [writing|notes|pages|all|deploy|deploy-only]" ;;
+  *)           echo "Usage: bash publish.sh [writing|pebbles|pages|all|deploy|deploy-only]" ;;
 esac
 
 echo ""
