@@ -52,8 +52,17 @@
 
 .note-entry-tags {
   display: flex;
+  flex-wrap: wrap;
   gap: 6px;
+  min-width: 0;
   margin-left: auto;
+}
+@media (max-width: 600px) {
+  /* Tags get their own line on phones */
+  .note-entry-tags {
+    flex-basis: 100%;
+    margin-left: 0;
+  }
 }
 
 .ntag {
@@ -63,6 +72,8 @@
   color: var(--muted);
   border: 1px solid var(--muted);
   padding: 2px 7px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 
 .note-entry-title {
