@@ -88,7 +88,7 @@
   <section class="hp-intro" aria-label="Introduction">
     <h1><span class="hp-hi">Hi, I'm</span> <span class="hp-name">Gianna Brachetti</span></h1>
     <p>I'm a <span class="hp-role">senior product manager</span> working in organic growth and AI governance. Most recently, I was at DeepL.</p>
-    <p class="hp-links"><a href="/about/">about me</a> <a href="#contact">contact</a></p>
+    <p class="hp-links"><a href="/about/">about me</a> <a href="{{ .Site.Params.linkedin }}">LinkedIn</a> <a href="{{ .Site.Params.github }}">GitHub</a></p>
   </section>
 
   {{- if .Params.selected_work }}
@@ -122,11 +122,6 @@
     <p class="hp-more"><a href="/writing/">all articles</a> <a href="/notes/">all notes</a></p>
   </section>
   {{- end }}
-
-  <section aria-labelledby="contact">
-    <h2 id="contact">Contact</h2>
-    <p class="hp-links">{{ partial "email-link.html" (dict "label" "email") }} <a href="{{ .Site.Params.linkedin }}">LinkedIn</a> <a href="{{ .Site.Params.github }}">GitHub</a></p>
-  </section>
 </div>
 {{ end }}
 
