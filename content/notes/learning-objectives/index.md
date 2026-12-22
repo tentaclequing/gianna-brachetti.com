@@ -10,6 +10,8 @@ tags:
   - tools
 draft: false
 description: If you want your audience to remember your presentation or tutorial, start with a learning objective. This tool walks you through that - offline, no AI.
+share_image: learning-objectives-builder-start-page-dark-mode.png
+share_image_alt: Start page of the Learning Objectives Builder in dark mode, with the buttons Start a new objective, Show me an example and Open a saved file.
 ---
 
 A long time ago, my cherished former colleague [Theo Navarro](https://www.linkedin.com/in/theonavarro/) - who is a fabulous learning and development expert! - showed me a website with a simple learning objective builder. The same site also had a hypothesis builder, and I became obnoxious about asking my team to use it before I accepted any feature request.
