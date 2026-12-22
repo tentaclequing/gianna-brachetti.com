@@ -37,7 +37,7 @@ For the formal rights reservation, see the [Text & Data Mining Policy](/tdm-poli
 
 **Agent access policy** - The site publishes a `/siteai.json` file following the [A2WF specification](https://a2wf.org/). It declares what AI agents may read (articles, about info, contact details, speaking history), what actions require human verification (contact requests), and what is not permitted (personal data access, analytics data). The file is discoverable via both `robots.txt` and an HTML `<link rel="siteai">` tag in the page head.
 
-**Content licence** - All content is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). You may share and adapt the material with attribution. This licence covers human use and conventional republication. It does not grant permission for AI training, which is governed separately by the TDM reservation above.
+**Content rights** - My writing is all rights reserved. The few things published under an open licence are listed in the [colophon](/colophon/). An open licence on those does not change the TDM reservation above, which applies to the whole site.
 
 ---
 
@@ -86,4 +86,4 @@ If you believe an AI system is using my content in violation of the TDM reservat
 
 ---
 
-*Last updated: July 2026*
+*Last updated: December 2026*

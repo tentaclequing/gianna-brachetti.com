@@ -15,7 +15,12 @@ This site is built with [Hugo](https://gohugo.io/) and a custom theme called *si
 
 ## Licence
 
-The content and design of this site are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). You are free to share and adapt the material for any purpose, provided you give appropriate credit.
+My writing and the design of this site are © Gianna Brachetti, all rights reserved. Please ask me before you republish or adapt them.
+
+Two things have their own licence:
+
+- The [Article 50 decision guide](/resources/article50-decision-tree/) is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). You may share and adapt it if you give credit.
+- The [learning objectives builder](/tools/learning-objectives/) is open source under the [MIT licence](https://github.com/tentaclequing/learning-objectives-builder/blob/main/LICENSE).
 
 Code snippets in articles are provided as-is and may be used freely.
 
