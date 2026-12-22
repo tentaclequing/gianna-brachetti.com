@@ -1,6 +1,4 @@
 {{ define "main" }}
-{{- $writing := where (where .Site.RegularPages "Section" "writing") ".Title" "!=" "" -}}
-{{- $notes := where .Site.RegularPages "Section" "notes" -}}
 
 {{- /* ── Structured Data: WebSite + Person ─────────── */ -}}
 {{- $siteURL := .Site.BaseURL | strings.TrimSuffix "/" -}}
@@ -61,9 +59,6 @@
   ]
 }
 </script>
-{{- $transmissions := len $writing -}}
-{{- $fragments := len $notes -}}
-
 {{- /* ── Easter egg overlay ─────────────────────────── */ -}}
 <div class="easter-egg" id="easter-egg" role="dialog" aria-label="Secret terminal" aria-modal="true">
   <div class="egg-terminal">
@@ -83,73 +78,60 @@
   </div>
 </div>
 
-{{- /* ── Hero ───────────────────────────────────────── */ -}}
-<section class="hero" aria-label="Introduction">
-  {{- partial "octopus.html" . -}}
+{{- $articles := where (where .Site.RegularPages "Section" "writing") ".Title" "!=" "" -}}
+{{- $notes := where .Site.RegularPages "Section" "notes" -}}
+{{- /* Anything in selected_work (content/_index.md) is left out of the writing list */ -}}
+{{- $shown := slice -}}
+{{- range .Params.selected_work }}{{ $shown = $shown | append .url }}{{ end -}}
+{{- $recent := first 4 (where (sort (union $articles $notes) "Date" "desc") "RelPermalink" "not in" $shown) -}}
+<div class="hp">
+  <section class="hp-intro" aria-label="Introduction">
+    <h1><span class="hp-hi">Hi, I'm</span> <span class="hp-name">Gianna Brachetti</span></h1>
+    <p>I'm a <span class="hp-role">senior product manager</span> working in organic growth and AI governance. Most recently, I was at DeepL.</p>
+    <p class="hp-links"><a href="/about/">about me</a> <a href="#contact">contact</a></p>
+  </section>
 
-  <h1 class="hero-headline">Traffic, and the things I notice in between.</h1>
-  <div class="hero-meta">
-    <p class="hero-desc">
-      Observations on what happens with our data, and the occasional security rabbit hole.
-    </p>
-    {{/* Hero stats removed - low numbers telegraph "new site" */}}
-  </div>
-</section>
-
-{{- /* ── Now excerpt ────────────────────────────────── */ -}}
-<div class="home-content">
-  {{ partial "now-excerpt.html" . }}
-
-  {{- /* ── Recent writing ─────────────────────────────── */ -}}
-  {{- $recentPosts := first 4 (sort $writing "Date" "desc") -}}
-  {{- if $recentPosts }}
-  <section class="reveal" aria-labelledby="writing-heading">
-    <div class="section-header">
-      <h2 class="section-title" id="writing-heading" title="Long-form articles">dives</h2>
-      <a class="section-meta" href="{{ "writing" | relURL }}">view all &rarr;</a>
-    </div>
-    <div class="posts-grid">
-      {{- range $i, $p := $recentPosts -}}
-        {{- if eq $i 0 -}}
-          {{ partial "post-card.html" (dict "page" $p "featured" true) }}
-        {{- else -}}
-          {{ partial "post-card.html" (dict "page" $p "featured" false) }}
-        {{- end -}}
+  {{- if .Params.selected_work }}
+  <section aria-labelledby="work-h">
+    <h2 id="work-h">Selected work</h2>
+    <ul class="hp-list">
+      {{- range .Params.selected_work }}
+      <li><a href="{{ .url }}">{{ .title }}</a><span class="hp-when">{{ .year }}</span></li>
       {{- end }}
-    </div>
+    </ul>
+    <p class="hp-more"><a href="/built/">things I built</a> <a href="/speaking/">all talks</a></p>
   </section>
   {{- end }}
 
-  {{- /* ── Kelp forest fragments ──────────────────────── */ -}}
-  {{- $recentNotes := first 3 (sort $notes "Date" "desc") -}}
-  {{- if $recentNotes }}
-  <section class="reveal" aria-labelledby="garden-heading">
-    <div class="section-header">
-      <h2 class="section-title" id="garden-heading" title="Short-form notes">pebbles</h2>
-      <a class="section-meta" href="{{ "notes" | relURL }}">view all &rarr;</a>
-    </div>
-    <div class="garden-grid">
-      {{- range $recentNotes -}}
-        {{ partial "note-card.html" . }}
+  {{- with .Site.GetPage "/now" }}{{ with .Params.now_summary }}
+  <section aria-labelledby="now-h">
+    <h2 id="now-h">Now</h2>
+    <p>{{ . | markdownify }}</p>
+    <p class="hp-more"><a href="/now/">see what else I'm doing</a></p>
+  </section>
+  {{- end }}{{ end }}
+
+  {{- if $recent }}
+  <section aria-labelledby="writing-h">
+    <h2 id="writing-h">Writing</h2>
+    <ul class="hp-list">
+      {{- range $recent }}
+      <li><a href="{{ .RelPermalink }}">{{ .Title }}</a><time class="hp-when" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time></li>
       {{- end }}
-    </div>
+    </ul>
+    <p class="hp-more"><a href="/writing/">all articles</a> <a href="/notes/">all notes</a></p>
   </section>
   {{- end }}
+
+  <section aria-labelledby="contact">
+    <h2 id="contact">Contact</h2>
+    <p class="hp-links">{{ partial "email-link.html" (dict "label" "email") }} <a href="{{ .Site.Params.linkedin }}">LinkedIn</a> <a href="{{ .Site.Params.github }}">GitHub</a></p>
+  </section>
 </div>
 {{ end }}
 
 {{ define "scripts" }}
 <script>
-  /* Scroll reveal */
-  (function() {
-    var obs = new IntersectionObserver(function(entries) {
-      entries.forEach(function(e) {
-        if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
-      });
-    }, { threshold: 0.06 });
-    document.querySelectorAll('.reveal').forEach(function(el) { obs.observe(el); });
-  })();
-
   /* Easter egg - Konami code */
   (function() {
     var KONAMI = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
