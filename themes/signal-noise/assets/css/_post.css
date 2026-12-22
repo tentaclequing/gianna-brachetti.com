@@ -519,6 +519,17 @@
   margin-bottom: 0;
 }
 
+/* Notes: same list spacing as articles, so numbers and bullets are not cut off on phones.
+   :where() keeps it weaker than the rules for boxes inside a note. */
+:where(.note-body) ul,
+:where(.note-body) ol {
+  margin-bottom: 1.8em;
+  padding-left: 1.6em;
+}
+:where(.note-body) li {
+  margin-bottom: 0.4em;
+}
+
 .post-body h2 {
   font-family: var(--font-heading);
   font-weight: 400;
