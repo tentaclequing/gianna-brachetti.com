@@ -4,13 +4,15 @@ description: "What I'm focused on right now."
 now_summary: "Exploring AI governance in the public sector, self-hosting AI infrastructure exclusively on EU servers, and preparing my garden for winter hibernation. Still unable to update my printer's firmware."
 ---
 
-*Last updated: 3 October 2026. This is a [/now page](https://nownownow.com/about).*
+*Last updated: 22 December 2026. This is a [/now page](https://nownownow.com/about).*
 
 ## AI governance
 
 Between roles after four years at [DeepL](https://www.deepl.com/) (2022-2026), where I owned organic growth and became the cross-functional lead for AI governance: risk assessment, policy, and compliance for AI systems across 30+ language markets. Now focused on bringing that experience to the public sector, where the stakes are highest and the frameworks are still being built.
 
 ## Building
+
+I built a [learning objectives builder](/tools/learning-objectives/), a free app that walks you through writing a learning objective and a way to test it. It works offline, data stays on your device, AI-free!
 
 Running a self-hosted AI stack on a local server: [Open Web UI](https://openwebui.com/) as the interface, [Ollama](https://ollama.com/) for local inference, and a European model provider for larger models, all routed exclusively through EU-hosted infrastructure. Built a knowledge base pipeline on top of it for AI governance research and domain-specific retrieval. On the coding side, running [OpenCode](https://opencode.ai/) as an agentic coding environment with the same EU-only model routing, custom MCP servers for knowledge search and browser rendering, and a sandboxed execution environment that keeps AI tooling isolated from the rest of the system.
 
