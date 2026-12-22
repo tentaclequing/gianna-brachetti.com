@@ -26,7 +26,7 @@ At day: writing about how machines read the web, agentic security, and the blind
 
 ## Web standards and governance
 
-Member of the [AI Governance Collective](https://www.aigovcollective.com/), currently completing an intensive programme on applied AI governance and compliance in healthcare. Contributing to W3C community groups on AI agent governance and identity, alongside published work on AI crawler behaviour (IAB, 2024). Preparing for the AIGP certification (January 2027 - wish me luck!!). Participating as an individual.
+Member of the [AI Governance Collective](https://www.aigovcollective.com/), and since December 2026 a graduate of its intensive programme on applied AI governance and compliance in healthcare. Contributing to W3C community groups on AI agent governance and identity, alongside published work on AI crawler behaviour (IAB, 2024). Preparing for the AIGP certification (March 2027 - wish me luck!!). Participating as an individual.
 
 ## Conferences
 
