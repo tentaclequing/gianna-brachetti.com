@@ -4,13 +4,13 @@ layout: cv
 description: "Gianna Brachetti - AI Governance, Compliance & Organic Growth"
 noindex: true
 # pdf: parked until real PDF is generated
-last_updated: "October 2026"
+last_updated: "December 2026"
 cv_name: "Gianna Brachetti"
 roles:
   - "AI Governance & Compliance"
   - "Organic Growth & Search Strategy"
   - "Multilingual Strategist"
-profile: "17+ years of experience managing technology platforms in complex organisations, with a focus on AI governance: risk assessment, classification and oversight of AI systems, development and operationalisation of governance frameworks, training and advisory. Practical experience setting up, testing and operating AI systems, including local open-source AI infrastructure (agent-based and inference-based systems). Operational application of GDPR and the EU AI Act at an internationally operating AI company. AIGP certification (IAPP) in preparation, with a healthcare focus."
+profile: "17+ years of experience managing technology platforms in complex organisations, with a focus on AI governance: risk assessment, classification and oversight of AI systems, development and operationalisation of governance frameworks, training and advisory. Practical experience setting up, testing and operating AI systems, including local open-source AI infrastructure (agent-based and inference-based systems). Operational application of GDPR and the EU AI Act at an internationally operating AI company. Completed an intensive programme on applied AI governance and compliance in healthcare in December 2026. AIGP certification (IAPP) in preparation, planned for March 2027."
 experience:
   - title: "Senior Product Manager SEO"
     company: "DeepL SE"
@@ -56,10 +56,10 @@ skills:
   - label: "Languages"
     value: "German (native), English (C2), French (C1), Italian (C1), Turkish (B1/B2)"
 education:
-  - degree: "AIGP Certification (AI Governance Professional, targeted January 2027)"
+  - degree: "AIGP Certification (AI Governance Professional, targeted March 2027)"
     school: "IAPP"
     year: "2027"
-  - degree: "Applied AI Governance and Compliance in Healthcare (intensive programme)"
+  - degree: "Applied AI Governance and Compliance in Healthcare (intensive programme, completed December 2026)"
     school: "AI Governance Collective"
     year: "2026"
   - degree: "AI Fluency: Framework and Foundations"
