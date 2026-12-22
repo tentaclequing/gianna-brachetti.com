@@ -20,7 +20,7 @@
   {{ $page := . }}
   <article class="note-entry" id="{{ .File.ContentBaseName }}">
     <div class="note-entry-header">
-      <span class="note-dot {{ $status }}" aria-label="Status: {{ $status }}"></span>
+      <span class="note-dot {{ $status }}" aria-hidden="true"></span>
       <time class="note-entry-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
     </div>
     <h2 class="note-entry-title">{{ .Title }}</h2>

@@ -9,8 +9,6 @@
   </div>
 
   <header>
-    {{ $status := .Params.status | default "fresh" }}
-    <div class="note-status {{ $status }}" aria-label="Status: {{ if eq $status "fresh" }}fresh ink{{ else }}{{ $status }}{{ end }}">{{ if eq $status "fresh" }}fresh ink{{ else }}{{ $status }}{{ end }}</div>
     <h1 class="note-title">{{ .Title }}</h1>
     <div class="note-meta">
       <div class="note-meta-item">
