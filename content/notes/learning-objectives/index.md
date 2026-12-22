@@ -26,7 +26,7 @@ A few things I was missing from learning objective builders were:
 
 So I added a few more questions to reflect these where it applies.
 
-{{< figure src="learning-objectives-builder-light-and-dark-mode.png" alt="The learning objectives builder in light mode on the left and dark mode on the right. Both show the same finished objective on a lime green card: Given a bike with a flat tyre, staff who cycle to work can repair the inner tube, using a basic repair kit, well enough that the tyre is still firm the next morning. Below it, the plan for the talk begins with a question for the audience." caption="A finished learning objective, in light and dark mode." >}}
+{{< figure src="learning-objectives-builder-light-and-dark-mode.png" alt="The learning objectives builder in light mode on the left and dark mode on the right. Both show the same finished objective on a lime green card: Given a bike with a flat tyre, staff who cycle to work can repair the inner tube, using a basic repair kit, well enough that the tyre is still firm the next morning. Below it, a box offers to add another objective, up to three in total, and the plan for the talk begins with a question for the audience." caption="A finished learning objective, in light and dark mode." >}}
 
 Learning objectives aren't just for classic course material - whatever you present, you do want your audience to keep something in mind, and where that's not knowledge, it might be understanding how they can support your priorities, feature or budget requests.
 
