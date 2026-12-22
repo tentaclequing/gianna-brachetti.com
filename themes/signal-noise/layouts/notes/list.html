@@ -22,9 +22,6 @@
     <div class="note-entry-header">
       <span class="note-dot {{ $status }}" aria-label="Status: {{ $status }}"></span>
       <time class="note-entry-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
-      {{ with .Params.tags }}
-      <span class="note-entry-tags">{{ range . }}<span class="ntag">{{ . }}</span>{{ end }}</span>
-      {{ end }}
     </div>
     <h2 class="note-entry-title">{{ .Title }}</h2>
     {{ with .Params.source_url }}

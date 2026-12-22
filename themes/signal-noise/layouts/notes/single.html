@@ -51,16 +51,6 @@
     {{ .Content }}
   </div>
 
-  {{ with .Params.tags }}
-  <div style="border-top:1px solid var(--border);padding-top:36px;margin-top:48px">
-    <nav class="tag-list" aria-label="Tags">
-      {{ range . }}
-      <a class="tag" href="{{ "/tags/" | relURL }}{{ . | urlize }}/">{{ . }}</a>
-      {{ end }}
-    </nav>
-  </div>
-  {{ end }}
-
   {{- $currentPermalink := .Permalink -}}
   {{- $backlinks := slice -}}
   {{- range where .Site.RegularPages "Section" "notes" -}}
